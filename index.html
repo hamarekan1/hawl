@@ -1,0 +1,2095 @@
+```html
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl" data-theme="blue">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>سیستەمی تەسبیحات و زیکرکردن | ©Hama Rekan</title>
+    <style>
+        /* =========================================================
+           ١. ڕووکارە شاهانەکان (٤ تێمی ڕەنگ شکاو)
+        ========================================================= */
+        :root, [data-theme="blue"] {
+            --bg-main: #020813;
+            --bg-gradient: radial-gradient(circle at 50% 42%, #0a234c 0%, #020813 76%);
+            --accent: #389bff;
+            --accent-2: #7dd3fc;
+            --accent-glow: rgba(56, 155, 255, 0.45);
+            --accent-soft: rgba(56, 155, 255, 0.14);
+            --track-color: rgba(148, 163, 184, 0.16);
+            --bead-stroke: rgba(56, 155, 255, 0.22);
+            --bead-fill: rgba(14, 53, 107, 0.22);
+            --glass-border: rgba(56, 155, 255, 0.30);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --danger: #f43f5e;
+        }
+
+        [data-theme="emerald"] {
+            --bg-main: #02100c;
+            --bg-gradient: radial-gradient(circle at 50% 42%, #083d2e 0%, #02100c 76%);
+            --accent: #10b981;
+            --accent-2: #eab308;
+            --accent-glow: rgba(16, 185, 129, 0.44);
+            --accent-soft: rgba(16, 185, 129, 0.15);
+            --track-color: rgba(234, 179, 8, 0.14);
+            --bead-stroke: rgba(234, 179, 8, 0.24);
+            --bead-fill: rgba(6, 78, 59, 0.28);
+            --glass-border: rgba(16, 185, 129, 0.34);
+            --text-main: #ecfdf5;
+            --text-muted: #86efac;
+        }
+
+        [data-theme="purple"] {
+            --bg-main: #090414;
+            --bg-gradient: radial-gradient(circle at 50% 42%, #291252 0%, #090414 76%);
+            --accent: #a855f7;
+            --accent-2: #f472b6;
+            --accent-glow: rgba(168, 85, 247, 0.44);
+            --accent-soft: rgba(168, 85, 247, 0.15);
+            --track-color: rgba(192, 132, 252, 0.16);
+            --bead-stroke: rgba(168, 85, 247, 0.25);
+            --bead-fill: rgba(88, 28, 135, 0.26);
+            --glass-border: rgba(168, 85, 247, 0.34);
+            --text-main: #faf5ff;
+            --text-muted: #d8b4fe;
+        }
+
+        [data-theme="amber"] {
+            --bg-main: #0c0905;
+            --bg-gradient: radial-gradient(circle at 50% 42%, #33230c 0%, #0c0905 76%);
+            --accent: #f59e0b;
+            --accent-2: #fde047;
+            --accent-glow: rgba(245, 158, 11, 0.44);
+            --accent-soft: rgba(245, 158, 11, 0.15);
+            --track-color: rgba(251, 191, 36, 0.16);
+            --bead-stroke: rgba(245, 158, 11, 0.25);
+            --bead-fill: rgba(120, 53, 15, 0.26);
+            --glass-border: rgba(245, 158, 11, 0.34);
+            --text-main: #fffbeb;
+            --text-muted: #fcd34d;
+        }
+
+        /* =========================================================
+           ٢. بنەمای دیزاین (قوفڵکردنی شاشە و بێ سکرۆڵ)
+        ========================================================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        html, body {
+            width: 100vw;
+            max-width: 100vw;
+            height: 100dvh;
+            max-height: 100dvh;
+            overflow: hidden;
+            font-family: 'Segoe UI', 'Tahoma', 'Arial', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-main);
+            background-image: var(--bg-gradient);
+            color: var(--text-main);
+            touch-action: manipulation;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            position: relative;
+        }
+
+        /* ڕووناکی نەرم لە پشت شوشەکانەوە */
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.26;
+            pointer-events: none;
+        }
+        .orb-1 {
+            width: 260px;
+            height: 260px;
+            top: -70px;
+            right: -60px;
+            background: var(--accent);
+            z-index: 0;
+        }
+        .orb-2 {
+            width: 240px;
+            height: 240px;
+            bottom: -80px;
+            left: -70px;
+            background: var(--accent-2);
+            z-index: 0;
+        }
+        .orb-3 {
+            width: 190px;
+            height: 190px;
+            top: 42%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--accent);
+            opacity: 0.14;
+            filter: blur(95px);
+            z-index: 0;
+        }
+
+        /* شوشەی ڕاستەقینەی ڕەنگ شکاو و نەرم */
+        .glass {
+            position: relative;
+            background:
+                linear-gradient(145deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.03) 52%, var(--accent-soft) 100%);
+            backdrop-filter: blur(26px) saturate(165%) contrast(1.06);
+            -webkit-backdrop-filter: blur(26px) saturate(165%) contrast(1.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-top-color: rgba(255, 255, 255, 0.34);
+            border-left-color: rgba(125, 211, 252, 0.22);
+            border-right-color: rgba(244, 114, 182, 0.14);
+            box-shadow:
+                0 14px 34px rgba(0, 0, 0, 0.42),
+                inset 0 1px 1px rgba(255, 255, 255, 0.24),
+                inset 0 -1px 2px rgba(0, 0, 0, 0.28);
+            overflow: hidden;
+            transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+
+        .glass::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                108deg,
+                transparent 24%,
+                rgba(125, 211, 252, 0.12) 41%,
+                rgba(255, 255, 255, 0.18) 49%,
+                rgba(244, 114, 182, 0.10) 57%,
+                transparent 72%
+            );
+            transform: translateX(-130%) skewX(-18deg);
+            transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+
+        .glass:hover::before {
+            transform: translateX(130%) skewX(-18deg);
+        }
+
+        .glass:active {
+            transform: scale(0.972);
+            box-shadow:
+                0 8px 20px rgba(0, 0, 0, 0.48),
+                inset 0 2px 7px rgba(0, 0, 0, 0.34);
+        }
+
+        .glass-strong {
+            position: relative;
+            background:
+                radial-gradient(circle at 12% 0%, var(--accent-soft) 0%, transparent 48%),
+                linear-gradient(155deg, rgba(16, 26, 44, 0.92) 0%, rgba(5, 10, 19, 0.96) 100%);
+            backdrop-filter: blur(30px) saturate(165%);
+            -webkit-backdrop-filter: blur(30px) saturate(165%);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-top-color: rgba(255, 255, 255, 0.32);
+            box-shadow:
+                0 26px 68px rgba(0, 0, 0, 0.72),
+                inset 0 1px 1px rgba(255, 255, 255, 0.16);
+            overflow: hidden;
+        }
+
+        body.screen-pressed .top-bar,
+        body.screen-pressed .dhikr-section,
+        body.screen-pressed .auto-bar,
+        body.screen-pressed .main-stage,
+        body.screen-pressed .footer-bar {
+            transform: scale(0.992);
+            transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        body:not(.screen-pressed) .top-bar,
+        body:not(.screen-pressed) .dhikr-section,
+        body:not(.screen-pressed) .auto-bar,
+        body:not(.screen-pressed) .main-stage,
+        body:not(.screen-pressed) .footer-bar {
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        body.modal-open .top-bar,
+        body.modal-open .dhikr-section,
+        body.modal-open .auto-bar,
+        body.modal-open .main-stage,
+        body.modal-open .footer-bar {
+            transform: scale(0.982);
+            filter: blur(2px);
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), filter 0.24s ease;
+        }
+
+        .glass::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.11) 46%, transparent 68%);
+            transform: translateX(-125%) skewX(-18deg);
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+
+        .glass:hover::before {
+            transform: translateX(125%) skewX(-18deg);
+        }
+
+        .glass:active {
+            transform: scale(0.975);
+            box-shadow:
+                0 8px 20px rgba(0, 0, 0, 0.44),
+                inset 0 2px 6px rgba(0, 0, 0, 0.28);
+        }
+
+        .glass-strong {
+            position: relative;
+            background: linear-gradient(150deg, rgba(16, 26, 44, 0.90) 0%, rgba(5, 10, 19, 0.95) 100%);
+            backdrop-filter: blur(26px) saturate(150%);
+            -webkit-backdrop-filter: blur(26px) saturate(150%);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-top-color: rgba(255, 255, 255, 0.26);
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.68);
+            overflow: hidden;
+        }
+
+        body.screen-pressed .top-bar,
+        body.screen-pressed .dhikr-section,
+        body.screen-pressed .auto-bar,
+        body.screen-pressed .main-stage,
+        body.screen-pressed .footer-bar {
+            transform: scale(0.992);
+            transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        body:not(.screen-pressed) .top-bar,
+        body:not(.screen-pressed) .dhikr-section,
+        body:not(.screen-pressed) .auto-bar,
+        body:not(.screen-pressed) .main-stage,
+        body:not(.screen-pressed) .footer-bar {
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .tabular { font-variant-numeric: tabular-nums; }
+
+        /* پاشبنەمای تەسبیح و کەنڤەسی گەردیلەکان */
+        .tasbih-bg-svg {
+            position: fixed;
+            inset: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.9;
+        }
+        .tasbih-bead {
+            fill: var(--bead-fill);
+            stroke: var(--bead-stroke);
+            stroke-width: 1.8;
+            transition: fill 0.4s ease, stroke 0.4s ease;
+        }
+        #particleCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 30;
+        }
+
+        /* =========================================================
+           ٣. توڵباری سەرەوە (٥ دوگمەی بازنەیی هاوسەنگ بێ تێکەڵبوون)
+        ========================================================= */
+        .top-bar {
+            position: relative;
+            z-index: 15;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 16px;
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            flex-shrink: 0;
+        }
+
+        .icon-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+            transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+            flex-shrink: 0;
+        }
+        .icon-btn:hover {
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.09);
+        }
+        .icon-btn:active { transform: scale(0.91); }
+        .icon-btn svg {
+            width: 20px; height: 20px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .icon-btn::after {
+            content: none;
+        }
+
+        /* =========================================================
+           ٤. کارتی زیکر (بێ بڕانەوەی دەق ... لە شاشەی بچووکیشدا)
+        ========================================================= */
+        .dhikr-section {
+            position: relative;
+            z-index: 12;
+            width: 100%;
+            max-width: 480px;
+            margin: 4px auto 0;
+            padding: 0 12px;
+            flex-shrink: 0;
+        }
+
+        .dhikr-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-arrow {
+            width: 36px;
+            height: 58px;
+            flex-shrink: 0;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            transition: transform 0.14s ease, background 0.2s ease;
+        }
+        .nav-arrow:active {
+            transform: scale(0.9);
+            background: var(--accent-soft);
+        }
+        .nav-arrow svg {
+            width: 20px; height: 20px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.6;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .dhikr-card {
+            flex: 1;
+            min-width: 0;
+            border-radius: 20px;
+            padding: 10px 14px;
+            border-color: var(--accent);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), inset 0 0 20px var(--accent-soft);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 5px;
+        }
+
+        .dhikr-card-top {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .dhikr-index-pill {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .target-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--accent);
+            background: var(--accent-soft);
+            font-weight: 800;
+            font-size: 0.84rem;
+            transition: transform 0.14s ease;
+        }
+        .target-badge:active { transform: scale(0.93); }
+        .target-badge svg {
+            width: 13px; height: 13px;
+            stroke: var(--accent);
+            fill: none;
+            stroke-width: 2.3;
+        }
+
+        .dhikr-title {
+            width: 100%;
+            font-size: clamp(1.12rem, 4.7vw, 1.48rem);
+            font-weight: 800;
+            line-height: 1.4;
+            color: var(--text-main);
+            white-space: normal;
+            word-break: break-word;
+            font-family: 'Amiri', 'Traditional Arabic', 'Segoe UI', serif;
+        }
+
+        .dhikr-meaning {
+            width: 100%;
+            font-size: clamp(0.72rem, 3.1vw, 0.82rem);
+            color: var(--text-muted);
+            line-height: 1.35;
+            white-space: normal;
+            word-break: break-word;
+        }
+
+        /* =========================================================
+           ٥. کۆنترۆڵی ئۆتۆماتیکی
+        ========================================================= */
+        .auto-bar {
+            position: relative;
+            z-index: 12;
+            margin: 8px auto 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            flex-shrink: 0;
+        }
+
+        .auto-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-weight: 700;
+            background: var(--accent-soft);
+            border: 1px solid var(--accent);
+            color: var(--text-main);
+            transition: background 0.2s ease, transform 0.12s ease;
+        }
+        .auto-toggle.active {
+            background: var(--accent);
+            color: #020813;
+            box-shadow: 0 0 18px var(--accent-glow);
+        }
+        .auto-toggle:active { transform: scale(0.94); }
+
+        .speed-control {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-muted);
+        }
+        .speed-control input[type="range"] {
+            width: 74px;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        /* =========================================================
+           ٦. بازنەی سەرەکی ژماردن و دوگمەی پاشگەزبوونەوە (-1)
+        ========================================================= */
+        .main-stage {
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 4px 16px;
+            min-height: 0;
+        }
+
+        .ring-wrapper {
+            position: relative;
+            width: min(70vw, 41dvh, 290px);
+            height: min(70vw, 41dvh, 290px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            background:
+                radial-gradient(circle at 28% 20%, rgba(255, 255, 255, 0.14), rgba(125, 211, 252, 0.05) 45%, rgba(255, 255, 255, 0.015) 75%);
+            backdrop-filter: blur(22px) saturate(160%);
+            -webkit-backdrop-filter: blur(22px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-top-color: rgba(255, 255, 255, 0.34);
+            box-shadow:
+                inset 0 0 42px rgba(0, 0, 0, 0.58),
+                inset 0 2px 10px rgba(255, 255, 255, 0.14),
+                0 22px 56px rgba(0, 0, 0, 0.6),
+                0 0 44px var(--accent-soft);
+            transition: transform 0.11s cubic-bezier(0.3, 0, 0.2, 1), box-shadow 0.25s ease;
+        }
+        .ring-wrapper::before {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 140deg,
+                transparent 0deg,
+                rgba(125, 211, 252, 0.12) 65deg,
+                rgba(255, 255, 255, 0.16) 115deg,
+                rgba(244, 114, 182, 0.09) 170deg,
+                transparent 245deg,
+                transparent 360deg
+            );
+            -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 14px), #000 calc(100% - 13px));
+            mask: radial-gradient(farthest-side, transparent calc(100% - 14px), #000 calc(100% - 13px));
+            pointer-events: none;
+            opacity: 0.85;
+        }
+        .ring-wrapper::before {
+            content: none;
+        }
+
+        .ring-wrapper.pressed { transform: scale(0.94); }
+        .ring-wrapper.complete-flash { animation: completeGlow 0.9s ease-out; }
+        @keyframes completeGlow {
+            0% { box-shadow: 0 0 0 0 var(--accent-glow); }
+            45% { box-shadow: 0 0 58px 18px var(--accent-glow); }
+            100% { box-shadow: 0 0 0 0 transparent; }
+        }
+
+        .progress-ring-svg {
+            width: 100%; height: 100%;
+            overflow: visible;
+        }
+
+        #ringBeadsLayer {
+            transform-origin: 150px 150px;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .progress-arc {
+            transition: stroke-dashoffset 0.26s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.35s ease;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+            filter: drop-shadow(0 0 12px var(--accent-glow));
+        }
+
+        .ring-bead {
+            fill: rgba(255, 255, 255, 0.15);
+            transition: fill 0.22s ease, filter 0.22s ease;
+        }
+        .ring-bead.lit {
+            fill: var(--accent);
+            filter: drop-shadow(0 0 5px var(--accent));
+        }
+        .ring-bead.pulse {
+            fill: #ffffff;
+            filter: drop-shadow(0 0 9px var(--accent));
+        }
+
+        .counter-center {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            text-align: center;
+        }
+
+        .counter-number {
+            font-size: clamp(3.1rem, 14vw, 4.6rem);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -1px;
+            text-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+        }
+
+        .counter-meta {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            background: rgba(0, 0, 0, 0.28);
+            padding: 4px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.10);
+        }
+        .counter-meta b { color: var(--text-main); }
+
+        .undo-btn {
+            position: absolute;
+            bottom: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 0.76rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            transition: transform 0.12s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+        .undo-btn:hover { color: var(--text-main); border-color: var(--accent); }
+        .undo-btn:active { transform: translateX(-50%) scale(0.88); }
+
+        .ripple {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 2.5px solid var(--accent);
+            pointer-events: none;
+            animation: rippleExpand 0.55s ease-out forwards;
+        }
+        @keyframes rippleExpand {
+            0% { transform: scale(0.92); opacity: 0.72; }
+            100% { transform: scale(1.22); opacity: 0; }
+        }
+
+        /* =========================================================
+           ٧. فۆتەر و براندی ©Hama Rekan
+        ========================================================= */
+        .footer-bar {
+            position: relative;
+            z-index: 12;
+            padding: 6px 16px 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            flex-shrink: 0;
+        }
+
+        .daily-mini {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .daily-mini-labels {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+        .daily-goal-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            color: var(--text-main);
+            font-weight: 700;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+        .daily-goal-trigger:hover {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+        .daily-goal-trigger:active {
+            transform: scale(0.95);
+        }
+        .streak-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--accent-2);
+            font-weight: 700;
+        }
+        .streak-badge svg {
+            width: 14px;
+            height: 14px;
+            stroke: var(--accent);
+            fill: var(--accent-soft);
+            stroke-width: 2;
+        }
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.09);
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            box-shadow: 0 0 10px var(--accent-glow);
+            transition: width 0.3s ease;
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .footer-pill {
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.70rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        .footer-pill.brand {
+            color: var(--accent);
+            border-color: var(--glass-border);
+        }
+
+        /* =========================================================
+           ٨. مۆداڵەکان (بە تەواوی شاراوەن تا دوگمەی لیست لێدەدرێت)
+        ========================================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(0, 0, 0, 0.68);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+        .modal-backdrop.open {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 430px;
+            max-height: 86dvh;
+            border-radius: 26px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .modal-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .modal-close-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+        .modal-close-btn:hover { background: rgba(255, 255, 255, 0.14); }
+
+        .modal-body {
+            flex: 1;
+            overflow-y: auto;
+            padding-left: 4px;
+        }
+        .modal-body::-webkit-scrollbar { width: 4px; }
+        .modal-body::-webkit-scrollbar-thumb {
+            background: var(--glass-border);
+            border-radius: 999px;
+        }
+
+        .tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            padding: 4px;
+            border-radius: 14px;
+            background: rgba(0, 0, 0, 0.35);
+            margin-bottom: 14px;
+        }
+        .tab-btn {
+            padding: 8px 6px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+        .tab-btn.active {
+            background: var(--accent);
+            color: #020813;
+        }
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .stat-box {
+            padding: 11px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            text-align: center;
+        }
+        .stat-label { font-size: 0.72rem; color: var(--text-muted); }
+        .stat-value { font-size: 1.4rem; font-weight: 800; color: var(--accent); margin-top: 2px; }
+
+        .weekly-chart {
+            padding: 12px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            margin-bottom: 12px;
+        }
+        .chart-bars {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            align-items: end;
+            height: 92px;
+            margin-top: 10px;
+        }
+        .chart-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100%;
+            justify-content: flex-end;
+            gap: 4px;
+        }
+        .chart-bar-wrap {
+            width: 100%; flex: 1;
+            display: flex; align-items: flex-end; justify-content: center;
+        }
+        .chart-bar {
+            width: 72%; min-height: 4px;
+            border-radius: 6px 6px 3px 3px;
+            background: linear-gradient(180deg, var(--accent-2), var(--accent));
+        }
+        .chart-day { font-size: 0.65rem; color: var(--text-muted); }
+
+        .list-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px 12px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            margin-bottom: 8px;
+        }
+        .list-item.selected {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .field-input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            outline: none;
+            font-size: 0.88rem;
+        }
+        .field-input:focus { border-color: var(--accent); }
+
+        .primary-btn {
+            width: 100%;
+            padding: 11px 16px;
+            border-radius: 13px;
+            font-weight: 800;
+            font-size: 0.88rem;
+            background: var(--accent);
+            color: #020813;
+            box-shadow: 0 8px 20px var(--accent-glow);
+        }
+        .primary-btn:active { transform: scale(0.96); }
+
+        .secondary-btn {
+            padding: 9px 14px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .danger-btn {
+            background: rgba(244, 63, 94, 0.14);
+            border: 1px solid rgba(244, 63, 94, 0.35);
+            color: #fda4af;
+        }
+
+        .preset-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .preset-btn {
+            padding: 10px 6px;
+            border-radius: 12px;
+            font-weight: 800;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .preset-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+
+        .theme-pills {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .theme-pill {
+            padding: 10px;
+            border-radius: 13px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.04);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .theme-pill.active { border-color: var(--accent); background: var(--accent-soft); }
+        .swatch { width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0; }
+
+        .toast {
+            position: fixed;
+            top: 66px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-10px);
+            z-index: 60;
+            padding: 9px 18px;
+            border-radius: 14px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            white-space: nowrap;
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-orb orb-1" aria-hidden="true"></div>
+    <div class="ambient-orb orb-2" aria-hidden="true"></div>
+    <div class="ambient-orb orb-3" aria-hidden="true"></div>
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- پاشبنەمای تەسبیح -->
+    <svg class="tasbih-bg-svg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g id="bgBeadsLayer"></g>
+        <path d="M 96 635 Q 88 680 72 720" fill="none" stroke="var(--bead-stroke)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M 108 635 Q 112 685 108 728" fill="none" stroke="var(--bead-stroke)" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="69" cy="726" r="19" class="tasbih-bead"/>
+        <circle cx="109" cy="734" r="19" class="tasbih-bead"/>
+    </svg>
+
+    <!-- ١. توڵباری سەرەوە (٥ دوگمەی بازنەیی هاوسەنگ) -->
+    <header class="top-bar">
+        <button id="menuBtn" class="icon-btn glass" title="لیست و ئامار" aria-label="لیست و ئامار">
+            <svg viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+        </button>
+        <button id="shareBtn" class="icon-btn glass" title="هاوبەشکردنی پوختە" aria-label="هاوبەشکردن">
+            <svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+        </button>
+        <button id="themeBtn" class="icon-btn glass" title="گۆڕینی ڕووکار" aria-label="گۆڕینی ڕووکار">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button id="soundBtn" class="icon-btn glass" title="شێوازی دەنگ" aria-label="دەنگ">
+            <svg id="soundSvg" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        </button>
+        <button id="resetBtn" class="icon-btn glass" title="سفركردنەوە (R)" aria-label="سفركردنەوە">
+            <svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+        </button>
+    </header>
+
+    <!-- ٢. کارتی هەڵبژاردنی زیکر (بێ بڕانەوەی دەق) -->
+    <section class="dhikr-section">
+        <div class="dhikr-row">
+            <button id="prevBtn" class="nav-arrow glass" title="زیکری پێشوو" aria-label="زیکری پێشوو">
+                <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+
+            <div class="dhikr-card glass">
+                <div class="dhikr-card-top">
+                    <span id="dhikrIndexPill" class="dhikr-index-pill tabular">1 / 7</span>
+                    <button id="targetBtn" class="target-badge" title="گۆڕینی ئامانج">
+                        <svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                        <span id="targetVal" class="tabular">200</span>
+                    </button>
+                </div>
+                <div id="dhikrText" class="dhikr-title">حسبی اللە ونیعم الوکیل</div>
+                <div id="dhikrMeaning" class="dhikr-meaning">خوا بەسە بۆ من و باشترین پشتیوانە</div>
+            </div>
+
+            <button id="nextBtn" class="nav-arrow glass" title="زیکری دواتر" aria-label="زیکری دواتر">
+                <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- ٣. کۆنترۆڵی ئۆتۆماتیکی -->
+    <div class="auto-bar glass">
+        <button id="autoToggleBtn" class="auto-toggle">
+            <span id="autoIcon">▶</span>
+            <span>ئۆتۆماتیکی</span>
+        </button>
+        <div class="speed-control">
+            <span>خێرایی:</span>
+            <input id="autoSpeedSlider" type="range" min="0.5" max="5" step="0.5" value="1.5">
+            <b id="autoSpeedText" class="tabular" style="color:var(--text-main);min-width:30px;">1.5s</b>
+        </div>
+    </div>
+
+    <!-- ٤. بازنەی سەرەکی ژماردن -->
+    <main class="main-stage">
+        <div id="ringWrapper" class="ring-wrapper" role="button" tabindex="0" aria-label="کلیک بکە بۆ ژماردنی زیکر">
+            <svg class="progress-ring-svg" viewBox="0 0 300 300">
+                <g id="ringBeadsLayer"></g>
+                <circle cx="150" cy="150" r="118" fill="transparent" stroke="var(--track-color)" stroke-width="18"/>
+                <circle id="progressArc" class="progress-arc" cx="150" cy="150" r="118" fill="transparent" stroke="var(--accent)" stroke-width="18" stroke-linecap="round"/>
+            </svg>
+
+            <div class="counter-center">
+                <div id="mainCount" class="counter-number tabular">0</div>
+                <div class="counter-meta">
+                    <span>خول: <b id="roundCount" class="tabular">0</b></span>
+                    <span style="opacity:0.35">|</span>
+                    <span>کۆ: <b id="dhikrTotal" class="tabular">0</b></span>
+                </div>
+            </div>
+
+            <div id="rippleContainer" style="position:absolute;inset:0;pointer-events:none;border-radius:50%;"></div>
+
+            <!-- دوگمەی بچووکی پاشگەزبوونەوە (-1) -->
+            <button id="undoBtn" class="undo-btn glass" title="پاشگەزبوونەوە (-1)" aria-label="کەمکردنەوەی یەک دانە">-1</button>
+        </div>
+    </main>
+
+    <!-- ٥. فۆتەر و براندینگ -->
+    <footer class="footer-bar">
+        <div class="daily-mini">
+            <div class="daily-mini-labels">
+                <button id="dailyGoalEditBtn" type="button" class="daily-goal-trigger" title="گۆڕینی ئامانجی ئەمڕۆ">
+                    <span>ئامانجی ئەمڕۆ:</span>
+                    <b id="todayCountText" class="tabular">0</b>
+                    <span>/</span>
+                    <b id="dailyGoalText" class="tabular">200</b>
+                </button>
+                <span id="streakMini" class="streak-badge tabular">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.5 3.8 5.5 6.2 5.5 11a5.5 5.5 0 0 1-11 0c0-2.6 1.2-4.7 2.8-6.4-.2 1.8.6 3 1.7 3.4-.3-2.6.5-5.2 1-7z"/></svg>
+                    <b id="streakVal">0</b>
+                    <span>ڕۆژ</span>
+                </span>
+            </div>
+            <div class="progress-track">
+                <div id="dailyProgressFill" class="progress-fill"></div>
+            </div>
+        </div>
+        <div class="brand-row">
+            <span class="footer-pill glass tabular">دەستپێک: 21-01-2025</span>
+            <span class="footer-pill glass brand">Hama Rekan©</span>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast glass-strong">تەواو بوو</div>
+
+    <!-- مۆداڵی گۆڕینی ئامانجی زیکر -->
+    <div id="targetModal" class="modal-backdrop">
+        <div class="modal-card glass-strong" style="max-width:360px;">
+            <div class="modal-header">
+                <div class="modal-title">دیاریکردنی ئامانجی زیکر</div>
+                <button class="modal-close-btn" data-close="targetModal" aria-label="داخستن">✕</button>
+            </div>
+            <div class="preset-grid" style="grid-template-columns:repeat(4,1fr);">
+                <button class="preset-btn" data-val="1">1</button>
+                <button class="preset-btn" data-val="2">2</button>
+                <button class="preset-btn" data-val="33">33</button>
+                <button class="preset-btn" data-val="34">34</button>
+                <button class="preset-btn" data-val="99">99</button>
+                <button class="preset-btn" data-val="100">100</button>
+                <button class="preset-btn" data-val="200">200</button>
+                <button class="preset-btn" data-val="1000">1000</button>
+            </div>
+            <form id="customTargetForm" style="display:flex;gap:8px;">
+                <input id="customTargetInput" type="number" min="1" max="1000000" class="field-input tabular" style="text-align:center;font-weight:800;" placeholder="ئامانجی خوازراو...">
+                <button type="submit" class="primary-btn" style="width:auto;padding:0 18px;">پاشەکەوت</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- مۆداڵی گۆڕینی ئامانجی ڕۆژانە -->
+    <div id="dailyGoalModal" class="modal-backdrop">
+        <div class="modal-card glass-strong" style="max-width:360px;">
+            <div class="modal-header">
+                <div class="modal-title">دیاریکردنی ئامانجی ئەمڕۆ</div>
+                <button class="modal-close-btn" data-close="dailyGoalModal" aria-label="داخستن">✕</button>
+            </div>
+            <div class="preset-grid" style="grid-template-columns:repeat(4,1fr);">
+                <button class="preset-btn daily-preset-btn" data-val="33">33</button>
+                <button class="preset-btn daily-preset-btn" data-val="34">34</button>
+                <button class="preset-btn daily-preset-btn" data-val="99">99</button>
+                <button class="preset-btn daily-preset-btn" data-val="100">100</button>
+                <button class="preset-btn daily-preset-btn" data-val="200">200</button>
+                <button class="preset-btn daily-preset-btn" data-val="500">500</button>
+                <button class="preset-btn daily-preset-btn" data-val="1000">1000</button>
+                <button class="preset-btn daily-preset-btn" data-sync="true">هاوئاهەنگ</button>
+            </div>
+            <form id="customDailyGoalForm" style="display:flex;gap:8px;">
+                <input id="customDailyGoalInput" type="number" min="1" max="1000000" class="field-input tabular" style="text-align:center;font-weight:800;" placeholder="ئامانجی ئەمڕۆ...">
+                <button type="submit" class="primary-btn" style="width:auto;padding:0 18px;">پاشەکەوت</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- مۆداڵی سفركردنەوە -->
+    <div id="resetModal" class="modal-backdrop">
+        <div class="modal-card glass-strong" style="max-width:330px;text-align:center;">
+            <div style="font-size:2rem;margin-bottom:8px;">🔄</div>
+            <h3 style="font-size:1.05rem;margin-bottom:6px;">سفركردنەوەی ژمێرەری ئێستا؟</h3>
+            <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:16px;">تەنها ژمارەی ئەم خولە سفر دەکرێتەوە، کۆی گشتیت دەمێنێتەوە.</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <button id="confirmResetBtn" class="primary-btn">بەڵێ، سفربێت</button>
+                <button data-close="resetModal" class="secondary-btn">نەخێر</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- مۆداڵی داشبۆرد و زیکرەکان (دوگمەی ✕ تەنها لێرەدایە!) -->
+    <div id="menuModal" class="modal-backdrop">
+        <div class="modal-card glass-strong">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <span>داشبۆرد و زیکرەکان</span>
+                    <span class="footer-pill glass brand" style="font-size:0.65rem;">©Hama Rekan</span>
+                </div>
+                <button class="modal-close-btn" data-close="menuModal" aria-label="داخستن">✕</button>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="tabDhikrs">زیکرەکان</button>
+                <button class="tab-btn" data-tab="tabStats">ئامار</button>
+                <button class="tab-btn" data-tab="tabSettings">ڕێکخستن</button>
+            </div>
+
+            <div class="modal-body">
+                <div id="tabDhikrs" class="tab-panel active">
+                    <form id="dhikrForm" style="padding:12px;border-radius:16px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.08);margin-bottom:12px;display:flex;flex-direction:column;gap:8px;">
+                        <div style="font-size:0.8rem;font-weight:700;color:var(--accent);" id="dhikrFormTitle">+ زیادکردنی زیکری نوێ</div>
+                        <input id="formDhikrText" type="text" required class="field-input" placeholder="دەقی زیکر (نموونە: سبحان الله وبحمده)">
+                        <input id="formDhikrMeaning" type="text" class="field-input" placeholder="واتا بە کوردی (ئارەزوومەندانە)">
+                        <div style="display:flex;gap:8px;">
+                            <input id="formDhikrTarget" type="number" min="1" max="1000000" value="100" required class="field-input tabular" style="width:105px;text-align:center;font-weight:800;" placeholder="ئامانج">
+                            <button type="submit" class="primary-btn" id="dhikrFormSubmitBtn">زیادکردن</button>
+                            <button type="button" id="cancelEditBtn" class="secondary-btn" style="display:none;">پاشگەز</button>
+                        </div>
+                    </form>
+                    <div id="dhikrListContainer"></div>
+                </div>
+
+                <div id="tabStats" class="tab-panel">
+                    <div style="padding:10px 12px;border-radius:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;font-size:0.78rem;">
+                        <span style="color:var(--text-muted);">بەرواری دەستپێکردن:</span>
+                        <b class="tabular" style="color:var(--accent);">2025-01-21</b>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-label">کۆی گشتی هەموو کات</div>
+                            <div id="statLifetime" class="stat-value tabular">0</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">ژمارەی ئەمڕۆ</div>
+                            <div id="statToday" class="stat-value tabular">0</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">خولە تەواوکراوەکان</div>
+                            <div id="statLaps" class="stat-value tabular">0</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">بەردەوامی (Streak)</div>
+                            <div id="statStreak" class="stat-value tabular">0 ڕۆژ</div>
+                        </div>
+                    </div>
+
+                    <div class="weekly-chart">
+                        <div style="font-size:0.78rem;font-weight:700;display:flex;justify-content:space-between;">
+                            <span>چالاکی ٧ ڕۆژی ڕابردوو</span>
+                            <span style="color:var(--text-muted);" id="weeklySumText">0</span>
+                        </div>
+                        <div id="weeklyBars" class="chart-bars"></div>
+                    </div>
+
+                    <div style="font-size:0.78rem;font-weight:700;margin-bottom:6px;">تۆماری کۆتا خولە تەواوکراوەکان</div>
+                    <div id="historyList"></div>
+                </div>
+
+                <div id="tabSettings" class="tab-panel">
+                    <div style="font-size:0.8rem;font-weight:700;margin-bottom:8px;">ڕووکارە شاهانەکان</div>
+                    <div class="theme-pills">
+                        <button class="theme-pill" data-theme-pick="blue"><span class="swatch" style="background:#389bff;"></span>شینی تاریک</button>
+                        <button class="theme-pill" data-theme-pick="emerald"><span class="swatch" style="background:#10b981;"></span>زمڕود و زێڕ</button>
+                        <button class="theme-pill" data-theme-pick="purple"><span class="swatch" style="background:#a855f7;"></span>وەنەوشەیی</button>
+                        <button class="theme-pill" data-theme-pick="amber"><span class="swatch" style="background:#f59e0b;"></span>عەمبەر و زێڕ</button>
+                    </div>
+
+                    <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.08);margin-bottom:10px;">
+                        <span style="font-size:0.84rem;font-weight:700;">ئامانجی ڕۆژانە</span>
+                        <input id="dailyGoalInput" type="number" min="1" max="100000" class="field-input tabular" style="width:110px;text-align:center;font-weight:800;padding:6px 10px;">
+                    </div>
+
+                    <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.08);margin-bottom:10px;">
+                        <span style="font-size:0.84rem;font-weight:700;">هاوئاهەنگی لەگەڵ ئامانجی زیکر</span>
+                        <button id="syncGoalToggleBtn" type="button" class="secondary-btn" style="padding:6px 14px;">چالاکە</button>
+                    </div>
+
+                    <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.08);margin-bottom:14px;">
+                        <span style="font-size:0.84rem;font-weight:700;">لەرینەوە (Haptics)</span>
+                        <button id="vibrateToggleBtn" class="secondary-btn" style="padding:6px 14px;">چالاکە</button>
+                    </div>
+
+                    <div style="font-size:0.8rem;font-weight:700;margin-bottom:8px;">پاشەکەوت و باکئەپ (JSON)</div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+                        <button id="exportJsonBtn" class="secondary-btn">⬇ داگرتنی باکئەپ</button>
+                        <label class="secondary-btn" style="text-align:center;cursor:pointer;">
+                            ⬆ گەڕاندنەوە
+                            <input id="importJsonInput" type="file" accept=".json" style="display:none;">
+                        </label>
+                    </div>
+
+                    <button id="resetAllBtn" class="secondary-btn danger-btn" style="width:100%;">سفركردنەوەی هەموو داتاکان</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* دروستکردنی دەنکە پاشبنەما */
+        (function buildBgBeads() {
+            const layer = document.getElementById('bgBeadsLayer');
+            const ns = 'http://www.w3.org/2000/svg';
+            const beads = [
+                {x:112,y:270,r:15},{x:130,y:245,r:15},{x:154,y:226,r:15},{x:183,y:215,r:15},
+                {x:214,y:213,r:15},{x:245,y:219,r:15},{x:273,y:233,r:15},{x:298,y:253,r:15},
+                {x:318,y:278,r:15},{x:332,y:308,r:15},{x:338,y:340,r:15},{x:334,y:372,r:15},
+                {x:322,y:402,r:15},{x:301,y:428,r:15},{x:274,y:447,r:15},{x:244,y:459,r:15},
+                {x:212,y:465,r:15},{x:179,y:466,r:15},{x:147,y:463,r:15},
+                {x:88,y:295,r:15},{x:68,y:325,r:15},{x:54,y:358,r:15},{x:47,y:393,r:15},
+                {x:49,y:428,r:15},{x:61,y:461,r:15},{x:80,y:490,r:15},{x:102,y:518,r:15},
+                {x:92,y:548,r:21},{x:96,y:585,r:18},{x:102,y:618,r:16}
+            ];
+            beads.forEach(b => {
+                const c = document.createElementNS(ns, 'circle');
+                c.setAttribute('cx', b.x);
+                c.setAttribute('cy', b.y);
+                c.setAttribute('r', b.r);
+                c.setAttribute('class', 'tasbih-bead');
+                layer.appendChild(c);
+            });
+        })();
+
+        /* دەنکە گەشاوەکانی دەوری بازنە کە بە هەر کلیکێک دەخولێنەوە */
+        const TOTAL_RING_BEADS = 36;
+        const ringBeadElements = [];
+        let beadRotationDeg = 0;
+        const ringBeadsLayer = document.getElementById('ringBeadsLayer');
+
+        (function buildRingBeads() {
+            const ns = 'http://www.w3.org/2000/svg';
+            const r = 138;
+            for (let i = 0; i < TOTAL_RING_BEADS; i++) {
+                const angle = ((i / TOTAL_RING_BEADS) * 2 * Math.PI) - Math.PI / 2;
+                const cx = 150 + r * Math.cos(angle);
+                const cy = 150 + r * Math.sin(angle);
+                const c = document.createElementNS(ns, 'circle');
+                c.setAttribute('cx', cx.toFixed(2));
+                c.setAttribute('cy', cy.toFixed(2));
+                c.setAttribute('r', '3.1');
+                c.setAttribute('class', 'ring-bead');
+                ringBeadsLayer.appendChild(c);
+                ringBeadElements.push(c);
+            }
+        })();
+
+        /* سیستەمی گەردیلەکان */
+        const pCanvas = document.getElementById('particleCanvas');
+        const pCtx = pCanvas.getContext('2d');
+        let particles = [];
+        let pAnimId = null;
+
+        function resizeParticleCanvas() {
+            pCanvas.width = window.innerWidth;
+            pCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeParticleCanvas);
+        resizeParticleCanvas();
+
+        function launchCelebration() {
+            const rect = document.getElementById('ringWrapper').getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+            const colors = [accent, '#fde047', '#ffffff', '#7dd3fc'];
+
+            for (let i = 0; i < 42; i++) {
+                const angle = (Math.PI * 2 * i) / 42 + (Math.random() - 0.5) * 0.25;
+                const speed = 2.4 + Math.random() * 5.2;
+                particles.push({
+                    x: cx, y: cy,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    size: 2.5 + Math.random() * 3.8,
+                    alpha: 1,
+                    color: colors[i % colors.length]
+                });
+            }
+            if (!pAnimId) animateParticles();
+        }
+
+        function animateParticles() {
+            pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.08;
+                p.alpha -= 0.018;
+                pCtx.globalAlpha = Math.max(0, p.alpha);
+                pCtx.fillStyle = p.color;
+                pCtx.beginPath();
+                pCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                pCtx.fill();
+            });
+            particles = particles.filter(p => p.alpha > 0.02);
+            if (particles.length > 0) {
+                pAnimId = requestAnimationFrame(animateParticles);
+            } else {
+                pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+                pAnimId = null;
+            }
+        }
+
+        function openModal(id) {
+            document.getElementById(id).classList.add('open');
+            document.body.classList.add('modal-open');
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('open');
+            if (!document.querySelector('.modal-backdrop.open')) {
+                document.body.classList.remove('modal-open');
+            }
+        }
+
+        /* داتا و پاشەکەوتکردن لەگەڵ تۆماری 2025-01-21 */
+        const APP_START_DATE = '2025-01-21';
+        const STORAGE_KEY = 'tasbih_hama_rekan_v4';
+        const THEMES = ['blue', 'emerald', 'purple', 'amber'];
+        const SOUND_MODES = ['wood', 'glass', 'mute'];
+
+        function formatDateKey(d) {
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+        function getTodayKey() { return formatDateKey(new Date()); }
+
+        function generateHistoricalSeed() {
+            const dailyCounts = {};
+            const start = new Date(2025, 0, 21);
+            const today = new Date(2026, 11, 22);
+            today.setHours(0, 0, 0, 0);
+
+            let totalDays = 0;
+            const cursor = new Date(start);
+            while (cursor <= today) {
+                dailyCounts[formatDateKey(cursor)] = 200;
+                totalDays += 1;
+                cursor.setDate(cursor.getDate() + 1);
+            }
+
+            const totalHasbi = totalDays * 200;
+            const history = [];
+            const recentCursor = new Date(today);
+            for (let i = 0; i < 15; i++) {
+                history.push({
+                    text: 'حسبی اللە ونیعم الوکیل',
+                    target: 200,
+                    time: `تۆماری ڕۆژانە • ${formatDateKey(recentCursor)}`
+                });
+                recentCursor.setDate(recentCursor.getDate() - 1);
+            }
+            return { dailyCounts, totalDays, totalHasbi, history };
+        }
+
+        const DEFAULT_DHIKRS = [
+            { id: 'd1', text: 'حسبی اللە ونیعم الوکیل', meaning: 'خوا بەسە بۆ من و باشترین پشتیوانە', target: 200, current: 0, total: 0, rounds: 0 },
+            { id: 'd2', text: 'أستغفر الله العظيم', meaning: 'داوای لێخۆشبوون لە خوای گەورە دەکەم', target: 100, current: 0, total: 0, rounds: 0 },
+            { id: 'd3', text: 'سبحان الله', meaning: 'پاک و بێگەردی بۆ خوای گەورە', target: 33, current: 0, total: 0, rounds: 0 },
+            { id: 'd4', text: 'الحمد لله', meaning: 'ستایش و سوپاس هەر بۆ خوایە', target: 33, current: 0, total: 0, rounds: 0 },
+            { id: 'd5', text: 'الله أكبر', meaning: 'خوای گەورە لە هەموو شتێک مەزنترە', target: 34, current: 0, total: 0, rounds: 0 },
+            { id: 'd6', text: 'لا إله إلا الله', meaning: 'هیچ پەرستراوێک نییە جگە لە خوا', target: 100, current: 0, total: 0, rounds: 0 },
+            { id: 'd7', text: 'اللهم صل على محمد', meaning: 'سڵاواتی خوا لەسەر پێغەمبەر بێت ﷺ', target: 100, current: 0, total: 0, rounds: 0 }
+        ];
+
+        let state = {
+            startDate: APP_START_DATE,
+            dhikrs: structuredClone(DEFAULT_DHIKRS),
+            currentIndex: 0,
+            theme: 'blue',
+            soundMode: 'wood',
+            vibrateEnabled: true,
+            dailyGoal: 200,
+            syncDailyGoalWithDhikr: true,
+            autoSpeed: 1.5,
+            dailyCounts: {},
+            history: []
+        };
+
+        let editingDhikrId = null;
+        let autoTimer = null;
+
+        function applySeedData() {
+            const seed = generateHistoricalSeed();
+            state.startDate = APP_START_DATE;
+            state.dailyCounts = seed.dailyCounts;
+            state.history = seed.history;
+            state.dhikrs = structuredClone(DEFAULT_DHIKRS);
+            state.dhikrs[0].total = seed.totalHasbi;
+            state.dhikrs[0].rounds = seed.totalDays;
+            state.dailyGoal = state.dhikrs[0].target;
+            state.syncDailyGoalWithDhikr = true;
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) {
+                    applySeedData();
+                    saveState();
+                    return;
+                }
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed.dhikrs) && parsed.dhikrs.length > 0) state.dhikrs = parsed.dhikrs;
+                state.startDate = parsed.startDate || APP_START_DATE;
+                state.currentIndex = Math.min(Math.max(0, parsed.currentIndex || 0), state.dhikrs.length - 1);
+                if (THEMES.includes(parsed.theme)) state.theme = parsed.theme;
+                if (SOUND_MODES.includes(parsed.soundMode)) state.soundMode = parsed.soundMode;
+                state.vibrateEnabled = parsed.vibrateEnabled !== false;
+                state.syncDailyGoalWithDhikr = parsed.syncDailyGoalWithDhikr !== false;
+                const activeTarget = state.dhikrs[state.currentIndex]?.target || 200;
+                state.dailyGoal = state.syncDailyGoalWithDhikr
+                    ? activeTarget
+                    : Math.max(1, Number(parsed.dailyGoal) || activeTarget);
+                state.autoSpeed = Math.min(5, Math.max(0.5, Number(parsed.autoSpeed) || 1.5));
+                if (parsed.dailyCounts && typeof parsed.dailyCounts === 'object') state.dailyCounts = parsed.dailyCounts;
+                if (Array.isArray(parsed.history)) state.history = parsed.history;
+            } catch (e) {
+                applySeedData();
+            }
+        }
+
+        function saveState() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        }
+
+        /* دەنگ بە Web Audio API */
+        let audioCtx = null;
+        function ensureAudio() {
+            if (!audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (AC) audioCtx = new AC();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        }
+        function playTapSound() {
+            if (state.soundMode === 'mute') return;
+            try {
+                ensureAudio();
+                if (!audioCtx) return;
+                const t = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                if (state.soundMode === 'wood') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(340, t);
+                    osc.frequency.exponentialRampToValueAtTime(110, t + 0.045);
+                    gain.gain.setValueAtTime(0.18, t);
+                    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+                } else {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(860, t);
+                    osc.frequency.exponentialRampToValueAtTime(520, t + 0.055);
+                    gain.gain.setValueAtTime(0.12, t);
+                    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+                }
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(t); osc.stop(t + 0.065);
+            } catch (e) {}
+        }
+        function playCompleteChime() {
+            if (state.soundMode === 'mute') return;
+            try {
+                ensureAudio();
+                if (!audioCtx) return;
+                [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+                    const t = audioCtx.currentTime + i * 0.085;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine'; osc.frequency.setValueAtTime(f, t);
+                    gain.gain.setValueAtTime(0.001, t);
+                    gain.gain.linearRampToValueAtTime(0.11, t + 0.03);
+                    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+                    osc.connect(gain); gain.connect(audioCtx.destination);
+                    osc.start(t); osc.stop(t + 0.48);
+                });
+            } catch (e) {}
+        }
+        function vibrate(p) {
+            if (state.vibrateEnabled && navigator.vibrate) {
+                try { navigator.vibrate(p); } catch (e) {}
+            }
+        }
+
+        function calculateStreak() {
+            let streak = 0;
+            const d = new Date();
+            while (true) {
+                if ((state.dailyCounts[formatDateKey(d)] || 0) > 0) {
+                    streak++;
+                    d.setDate(d.getDate() - 1);
+                } else break;
+            }
+            return streak;
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+        }
+
+        /* نوێکردنەوەی ڕووکار */
+        const progressArc = document.getElementById('progressArc');
+        const circumference = 2 * Math.PI * 118;
+        progressArc.style.strokeDasharray = `${circumference} ${circumference}`;
+
+        function updateSoundIcon() {
+            const svg = document.getElementById('soundSvg');
+            if (state.soundMode === 'mute') {
+                svg.innerHTML = `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>`;
+            } else if (state.soundMode === 'wood') {
+                svg.innerHTML = `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>`;
+            } else {
+                svg.innerHTML = `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>`;
+            }
+        }
+
+        function renderMain(pulseLastBead = false) {
+            document.documentElement.setAttribute('data-theme', state.theme);
+            const active = state.dhikrs[state.currentIndex];
+            if (!active) return;
+
+            if (state.syncDailyGoalWithDhikr) {
+                state.dailyGoal = Math.max(1, Number(active.target) || 1);
+            }
+
+            document.getElementById('dhikrIndexPill').textContent = `${state.currentIndex + 1} / ${state.dhikrs.length}`;
+            document.getElementById('dhikrText').textContent = active.text;
+            document.getElementById('dhikrMeaning').textContent = active.meaning || 'زیکری تایبەت';
+            document.getElementById('targetVal').textContent = active.target;
+            document.getElementById('mainCount').textContent = active.current;
+            document.getElementById('roundCount').textContent = active.rounds;
+            document.getElementById('dhikrTotal').textContent = active.total;
+
+            const ratio = Math.min(active.current / Math.max(1, active.target), 1);
+            progressArc.style.strokeDashoffset = circumference - ratio * circumference;
+
+            const litCount = Math.round(ratio * TOTAL_RING_BEADS);
+            ringBeadElements.forEach((bead, idx) => {
+                bead.classList.toggle('lit', idx < litCount);
+                bead.classList.remove('pulse');
+                if (pulseLastBead && idx === litCount - 1 && litCount > 0) {
+                    bead.classList.add('pulse');
+                    setTimeout(() => bead.classList.remove('pulse'), 220);
+                }
+            });
+
+            const todayCount = state.dailyCounts[getTodayKey()] || 0;
+            const effectiveGoal = Math.max(1, Number(state.dailyGoal) || active.target || 1);
+            document.getElementById('todayCountText').textContent = todayCount;
+            document.getElementById('dailyGoalText').textContent = effectiveGoal;
+            document.getElementById('dailyProgressFill').style.width = `${Math.min((todayCount / effectiveGoal) * 100, 100)}%`;
+            document.getElementById('streakVal').textContent = calculateStreak();
+
+            document.getElementById('autoSpeedSlider').value = state.autoSpeed;
+            document.getElementById('autoSpeedText').textContent = `${state.autoSpeed}s`;
+            document.getElementById('vibrateToggleBtn').textContent = state.vibrateEnabled ? 'چالاکە' : 'ناچالاکە';
+            document.getElementById('syncGoalToggleBtn').textContent = state.syncDailyGoalWithDhikr ? 'چالاکە' : 'دەستی';
+            document.getElementById('dailyGoalInput').value = effectiveGoal;
+            document.querySelectorAll('[data-theme-pick]').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.themePick === state.theme);
+            });
+
+            updateSoundIcon();
+            saveState();
+        }
+
+        function renderMenuContent() {
+            const list = document.getElementById('dhikrListContainer');
+            list.innerHTML = '';
+            state.dhikrs.forEach((d, idx) => {
+                const el = document.createElement('div');
+                el.className = `list-item ${idx === state.currentIndex ? 'selected' : ''}`;
+                el.style.cursor = 'pointer';
+                el.innerHTML = `
+                    <div style="flex:1;min-width:0;">
+                        <div style="font-weight:700;font-size:0.96rem;">${escapeHtml(d.text)}</div>
+                        <div style="font-size:0.72rem;color:var(--text-muted);margin-top:2px;">ئامانج: ${d.target} • خول: ${d.rounds} • کۆ: ${d.total}</div>
+                    </div>
+                    <div style="display:flex;gap:4px;flex-shrink:0;">
+                        <button class="secondary-btn edit-dhikr-btn" style="padding:5px 9px;" title="دەستکاری">✎</button>
+                        <button class="secondary-btn danger-btn del-dhikr-btn" style="padding:5px 9px;" title="سڕینەوە">🗑</button>
+                    </div>
+                `;
+                el.addEventListener('click', (e) => {
+                    if (e.target.closest('.edit-dhikr-btn') || e.target.closest('.del-dhikr-btn')) return;
+                    state.currentIndex = idx;
+                    renderMain();
+                    closeModal('menuModal');
+                });
+                el.querySelector('.edit-dhikr-btn').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    editingDhikrId = d.id;
+                    document.getElementById('dhikrFormTitle').textContent = '✎ دەستکاریکردنی زیکر';
+                    document.getElementById('formDhikrText').value = d.text;
+                    document.getElementById('formDhikrMeaning').value = d.meaning || '';
+                    document.getElementById('formDhikrTarget').value = d.target;
+                    document.getElementById('dhikrFormSubmitBtn').textContent = 'نوێکردنەوە';
+                    document.getElementById('cancelEditBtn').style.display = 'inline-flex';
+                });
+                el.querySelector('.del-dhikr-btn').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (state.dhikrs.length <= 1) return showToast('لانیکەم یەک زیکر دەبێت بمێنێتەوە');
+                    state.dhikrs.splice(idx, 1);
+                    if (state.currentIndex >= state.dhikrs.length) state.currentIndex = state.dhikrs.length - 1;
+                    renderMain(); renderMenuContent();
+                    showToast('زیکرەکە سڕدرایەوە');
+                });
+                list.appendChild(el);
+            });
+
+            document.getElementById('statLifetime').textContent = state.dhikrs.reduce((s, d) => s + (d.total || 0), 0);
+            document.getElementById('statToday').textContent = state.dailyCounts[getTodayKey()] || 0;
+            document.getElementById('statLaps').textContent = state.dhikrs.reduce((s, d) => s + (d.rounds || 0), 0);
+            document.getElementById('statStreak').textContent = `${calculateStreak()} ڕۆژ`;
+
+            const dayNames = ['یەک', 'دوو', 'سێ', 'چوار', 'پێنج', 'هەینی', 'شەممە'];
+            const barsEl = document.getElementById('weeklyBars');
+            barsEl.innerHTML = '';
+            const daysData = [];
+            let weeklySum = 0;
+            for (let i = 6; i >= 0; i--) {
+                const d = new Date(); d.setDate(d.getDate() - i);
+                const val = state.dailyCounts[formatDateKey(d)] || 0;
+                weeklySum += val;
+                daysData.push({ label: dayNames[d.getDay()], val });
+            }
+            const maxVal = Math.max(1, ...daysData.map(x => x.val));
+            document.getElementById('weeklySumText').textContent = `کۆ: ${weeklySum}`;
+            daysData.forEach(item => {
+                const pct = Math.max(6, Math.round((item.val / maxVal) * 100));
+                const col = document.createElement('div');
+                col.className = 'chart-col';
+                col.innerHTML = `<div class="chart-bar-wrap"><div class="chart-bar" style="height:${item.val > 0 ? pct : 4}%;opacity:${item.val > 0 ? 1 : 0.25}"></div></div><div class="chart-day">${item.label}</div>`;
+                barsEl.appendChild(col);
+            });
+
+            const histEl = document.getElementById('historyList');
+            histEl.innerHTML = '';
+            state.history.slice(0, 10).forEach(h => {
+                const row = document.createElement('div');
+                row.className = 'list-item';
+                row.innerHTML = `<div><div style="font-weight:700;font-size:0.86rem;">${escapeHtml(h.text)}</div><div style="font-size:0.7rem;color:var(--text-muted);">${h.time}</div></div><span class="footer-pill glass brand tabular">${h.target}</span>`;
+                histEl.appendChild(row);
+            });
+        }
+
+        function createRipple() {
+            const box = document.getElementById('rippleContainer');
+            const r = document.createElement('div');
+            r.className = 'ripple';
+            box.appendChild(r);
+            setTimeout(() => r.remove(), 580);
+        }
+
+        function incrementCount() {
+            const active = state.dhikrs[state.currentIndex];
+            if (!active) return;
+
+            active.current += 1;
+            active.total += 1;
+            const today = getTodayKey();
+            state.dailyCounts[today] = (state.dailyCounts[today] || 0) + 1;
+
+            beadRotationDeg += (360 / TOTAL_RING_BEADS);
+            ringBeadsLayer.style.transform = `rotate(${beadRotationDeg}deg)`;
+
+            const ring = document.getElementById('ringWrapper');
+            ring.classList.add('pressed');
+            setTimeout(() => ring.classList.remove('pressed'), 95);
+            createRipple();
+
+            if (active.current >= active.target) {
+                active.rounds += 1;
+                active.current = 0;
+                const now = new Date();
+                state.history.unshift({
+                    text: active.text,
+                    target: active.target,
+                    time: `${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')} • ${getTodayKey()}`
+                });
+                state.history = state.history.slice(0, 25);
+                playCompleteChime(); vibrate([55, 35, 85]); launchCelebration();
+                ring.classList.remove('complete-flash'); void ring.offsetWidth; ring.classList.add('complete-flash');
+                showToast(`✨ پیرۆزە! خولی ${active.rounds} تەواو بوو`);
+            } else {
+                playTapSound(); vibrate(16);
+            }
+            renderMain(true);
+        }
+
+        function undoCount(e) {
+            if (e) e.stopPropagation();
+            const active = state.dhikrs[state.currentIndex];
+            if (!active || active.current <= 0) {
+                showToast('هیچ ژمارەیەک نییە بۆ کەمکردنەوە');
+                return;
+            }
+            active.current -= 1;
+            active.total = Math.max(0, active.total - 1);
+            const today = getTodayKey();
+            if ((state.dailyCounts[today] || 0) > 0) state.dailyCounts[today] -= 1;
+            beadRotationDeg -= (360 / TOTAL_RING_BEADS);
+            ringBeadsLayer.style.transform = `rotate(${beadRotationDeg}deg)`;
+            vibrate(10);
+            renderMain();
+        }
+
+        function toggleAutoCounter() {
+            const btn = document.getElementById('autoToggleBtn');
+            const icon = document.getElementById('autoIcon');
+            if (autoTimer) {
+                clearInterval(autoTimer); autoTimer = null;
+                btn.classList.remove('active'); icon.textContent = '▶';
+                showToast('ئۆتۆماتیکی وەستێنرا');
+            } else {
+                autoTimer = setInterval(incrementCount, state.autoSpeed * 1000);
+                btn.classList.add('active'); icon.textContent = '⏸';
+                showToast(`ئۆتۆماتیکی چالاک کرا (${state.autoSpeed}s)`);
+            }
+        }
+
+        document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeModal(b.dataset.close)));
+        document.querySelectorAll('.modal-backdrop').forEach(bg => bg.addEventListener('click', e => { if (e.target === bg) closeModal(bg.id); }));
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById(btn.dataset.tab).classList.add('active');
+            });
+        });
+
+        document.getElementById('ringWrapper').addEventListener('click', incrementCount);
+        document.getElementById('undoBtn').addEventListener('click', undoCount);
+        document.getElementById('autoToggleBtn').addEventListener('click', toggleAutoCounter);
+
+        document.getElementById('autoSpeedSlider').addEventListener('input', (e) => {
+            state.autoSpeed = parseFloat(e.target.value);
+            document.getElementById('autoSpeedText').textContent = `${state.autoSpeed}s`;
+            saveState();
+            if (autoTimer) { clearInterval(autoTimer); autoTimer = setInterval(incrementCount, state.autoSpeed * 1000); }
+        });
+
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            state.currentIndex = (state.currentIndex - 1 + state.dhikrs.length) % state.dhikrs.length;
+            renderMain();
+        });
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            state.currentIndex = (state.currentIndex + 1) % state.dhikrs.length;
+            renderMain();
+        });
+
+        document.getElementById('themeBtn').addEventListener('click', () => {
+            state.theme = THEMES[(THEMES.indexOf(state.theme) + 1) % THEMES.length];
+            renderMain();
+            showToast(`ڕووکار گۆڕدرا`);
+        });
+        document.querySelectorAll('[data-theme-pick]').forEach(btn => {
+            btn.addEventListener('click', () => { state.theme = btn.dataset.themePick; renderMain(); });
+        });
+
+        document.getElementById('soundBtn').addEventListener('click', () => {
+            state.soundMode = SOUND_MODES[(SOUND_MODES.indexOf(state.soundMode) + 1) % SOUND_MODES.length];
+            renderMain();
+            showToast({ wood: 'دەنگی داری نەرم', glass: 'دەنگی شووشە', mute: 'بێدەنگ' }[state.soundMode]);
+        });
+
+        document.getElementById('resetBtn').addEventListener('click', () => openModal('resetModal'));
+        document.getElementById('confirmResetBtn').addEventListener('click', () => {
+            state.dhikrs[state.currentIndex].current = 0;
+            renderMain(); closeModal('resetModal');
+            showToast('ژمێرەری ئێستا سفركرایەوە');
+        });
+
+        document.getElementById('targetBtn').addEventListener('click', () => {
+            document.getElementById('customTargetInput').value = state.dhikrs[state.currentIndex].target;
+            openModal('targetModal');
+        });
+        document.querySelectorAll('#targetModal .preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const v = parseInt(btn.dataset.val, 10);
+                state.dhikrs[state.currentIndex].target = v;
+                state.dhikrs[state.currentIndex].current = 0;
+                renderMain(); closeModal('targetModal');
+                showToast(`ئامانج دیاریکرا بە ${v}`);
+            });
+        });
+        document.getElementById('customTargetForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const v = parseInt(document.getElementById('customTargetInput').value, 10);
+            if (v > 0) {
+                state.dhikrs[state.currentIndex].target = v;
+                state.dhikrs[state.currentIndex].current = 0;
+                renderMain(); closeModal('targetModal');
+                showToast(`ئامانج دیاریکرا بە ${v}`);
+            }
+        });
+
+        document.getElementById('menuBtn').addEventListener('click', () => { renderMenuContent(); openModal('menuModal'); });
+
+        function clearDhikrForm() {
+            editingDhikrId = null;
+            document.getElementById('dhikrFormTitle').textContent = '+ زیادکردنی زیکری نوێ';
+            document.getElementById('formDhikrText').value = '';
+            document.getElementById('formDhikrMeaning').value = '';
+            document.getElementById('formDhikrTarget').value = '100';
+            document.getElementById('dhikrFormSubmitBtn').textContent = 'زیادکردن';
+            document.getElementById('cancelEditBtn').style.display = 'none';
+        }
+        document.getElementById('dhikrForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const text = document.getElementById('formDhikrText').value.trim();
+            const meaning = document.getElementById('formDhikrMeaning').value.trim();
+            const target = Math.max(1, parseInt(document.getElementById('formDhikrTarget').value, 10) || 100);
+            if (!text) return;
+
+            if (editingDhikrId) {
+                const existing = state.dhikrs.find(item => item.id === editingDhikrId);
+                if (existing) {
+                    existing.text = text;
+                    existing.meaning = meaning;
+                    existing.target = target;
+                    if (existing.current >= existing.target) existing.current = 0;
+                    showToast('زیکرەکە نوێکرایەوە');
+                }
+            } else {
+                state.dhikrs.push({
+                    id: `d_${Date.now()}`,
+                    text,
+                    meaning,
+                    target,
+                    current: 0,
+                    total: 0,
+                    rounds: 0
+                });
+                state.currentIndex = state.dhikrs.length - 1;
+                showToast('زیکری نوێ زیادکرا');
+            }
+            clearDhikrForm();
+            renderMain();
+            renderMenuContent();
+        });
+        document.getElementById('cancelEditBtn').addEventListener('click', clearDhikrForm);
+        document.getElementById('dailyGoalEditBtn').addEventListener('click', () => {
+            document.getElementById('customDailyGoalInput').value = state.dailyGoal;
+            openModal('dailyGoalModal');
+        });
+        document.querySelectorAll('.daily-preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (btn.dataset.sync === 'true') {
+                    state.syncDailyGoalWithDhikr = true;
+                    state.dailyGoal = state.dhikrs[state.currentIndex].target;
+                    renderMain();
+                    closeModal('dailyGoalModal');
+                    showToast(`ئامانجی ئەمڕۆ هاوئاهەنگ کرا بە ${state.dailyGoal}`);
+                    return;
+                }
+                const v = Math.max(1, parseInt(btn.dataset.val, 10) || 1);
+                state.syncDailyGoalWithDhikr = false;
+                state.dailyGoal = v;
+                renderMain();
+                closeModal('dailyGoalModal');
+                showToast(`ئامانجی ئەمڕۆ دیاریکرا بە ${v}`);
+            });
+        });
+        document.getElementById('customDailyGoalForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const v = Math.max(1, parseInt(document.getElementById('customDailyGoalInput').value, 10) || 1);
+            state.syncDailyGoalWithDhikr = false;
+            state.dailyGoal = v;
+            renderMain();
+            closeModal('dailyGoalModal');
+            showToast(`ئامانجی ئەمڕۆ دیاریکرا بە ${v}`);
+        });
+
+        document.getElementById('dailyGoalInput').addEventListener('change', (e) => {
+            state.dailyGoal = Math.max(1, parseInt(e.target.value, 10) || 1);
+            state.syncDailyGoalWithDhikr = false;
+            renderMain(); showToast('ئامانجی ڕۆژانە نوێکرایەوە');
+        });
+        document.getElementById('syncGoalToggleBtn').addEventListener('click', () => {
+            state.syncDailyGoalWithDhikr = !state.syncDailyGoalWithDhikr;
+            if (state.syncDailyGoalWithDhikr) {
+                state.dailyGoal = state.dhikrs[state.currentIndex].target;
+            }
+            renderMain();
+            showToast(state.syncDailyGoalWithDhikr ? 'هاوئاهەنگی لەگەڵ ئامانجی زیکر چالاک کرا' : 'ئامانجی ڕۆژانە بە شێوەی دەستی کرا');
+        });
+        document.getElementById('vibrateToggleBtn').addEventListener('click', () => {
+            state.vibrateEnabled = !state.vibrateEnabled; renderMain();
+        });
+
+        document.getElementById('shareBtn').addEventListener('click', () => {
+            const total = state.dhikrs.reduce((s, d) => s + (d.total || 0), 0);
+            const today = state.dailyCounts[getTodayKey()] || 0;
+            const ta = document.createElement('textarea');
+            ta.value = `📿 پوختەی زیکرەکانم:\nئەمڕۆ: ${today}\nکۆی گشتی: ${total}\nبەردەوامی: ${calculateStreak()} ڕۆژ\n— سیستەمی تەسبیحات ©Hama Rekan`;
+            document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+            showToast('پوختەی زیکرەکانت کۆپی کرا');
+        });
+
+        document.getElementById('exportJsonBtn').addEventListener('click', () => {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = `tasbih-backup-${getTodayKey()}.json`; a.click();
+            URL.revokeObjectURL(url); showToast('فایلی باکئەپ داگیرا');
+        });
+        document.getElementById('importJsonInput').addEventListener('change', (e) => {
+            const file = e.target.files[0]; if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(reader.result);
+                    if (Array.isArray(parsed.dhikrs) && parsed.dhikrs.length > 0) {
+                        state = { ...state, ...parsed }; renderMain(); renderMenuContent();
+                        showToast('باکئەپ گەڕێندرایەوە');
+                    }
+                } catch (err) { showToast('فایلەکە دروست نییە'); }
+            };
+            reader.readAsText(file); e.target.value = '';
+        });
+
+        let resetAllArmed = false;
+        document.getElementById('resetAllBtn').addEventListener('click', (e) => {
+            if (!resetAllArmed) {
+                resetAllArmed = true; e.currentTarget.textContent = 'دووبارە کلیک بکە بۆ دڵنیابوونەوە';
+                setTimeout(() => { resetAllArmed = false; e.currentTarget.textContent = 'سفركردنەوەی هەموو داتاکان'; }, 3000);
+                return;
+            }
+            resetAllArmed = false; e.currentTarget.textContent = 'سفركردنەوەی هەموو داتاکان';
+            applySeedData(); state.currentIndex = 0; renderMain(); renderMenuContent();
+            showToast('داتاکان گەڕێندرانەوە سەر دۆخی سەرەکی');
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.target.matches('input, textarea') || document.querySelector('.modal-backdrop.open')) return;
+            if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); incrementCount(); }
+            else if (e.code === 'ArrowRight') { state.currentIndex = (state.currentIndex - 1 + state.dhikrs.length) % state.dhikrs.length; renderMain(); }
+            else if (e.code === 'ArrowLeft') { state.currentIndex = (state.currentIndex + 1) % state.dhikrs.length; renderMain(); }
+            else if (e.code === 'Backspace' || e.key === 'z' || e.key === 'Z') { e.preventDefault(); undoCount(); }
+            else if (e.key === 'r' || e.key === 'R') { openModal('resetModal'); }
+        });
+
+        let pressResetTimer = null;
+        function triggerScreenPress() {
+            document.body.classList.add('screen-pressed');
+            clearTimeout(pressResetTimer);
+            pressResetTimer = setTimeout(() => {
+                document.body.classList.remove('screen-pressed');
+            }, 150);
+        }
+        document.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('.modal-backdrop.open')) return;
+            triggerScreenPress();
+        }, { passive: true });
+        document.addEventListener('pointerup', () => {
+            clearTimeout(pressResetTimer);
+            document.body.classList.remove('screen-pressed');
+        }, { passive: true });
+        document.addEventListener('pointercancel', () => {
+            clearTimeout(pressResetTimer);
+            document.body.classList.remove('screen-pressed');
+        }, { passive: true });
+
+        loadState();
+        renderMain();
+    </script>
+</body>
+</html>
+```
